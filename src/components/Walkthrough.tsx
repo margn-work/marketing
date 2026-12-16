@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { Logo, number } from "./brand";
+const steps = [
+  [
+    "Tell us about the job.",
+    "Send the address, a short description and any plans you already have.",
+    "Request received",
+    "Replace the downstairs heat pump. The new unit goes on the existing pad.",
+    "We’ll check which office handles this address.",
+  ],
+  [
+    "We check the requirements.",
+    "Margn identifies the jurisdiction and checks its application process. If something is missing, we’ll ask for it.",
+    "Equipment details needed",
+    "Which heat pump are you installing? The office needs the model number.",
+    "Once we have that number, we can finish the application.",
+  ],
+  [
+    "We prepare the paperwork.",
+    "We put the packet together and coordinate submission. You stay in control of approvals, signatures and payments.",
+    "Ready for your review",
+    "The model number is in. Review the packet and sign the contractor section.",
+    "We’ll coordinate filing once you authorize it.",
+  ],
+  [
+    "We follow up.",
+    "Margn tracks the review and brings you any questions. The issuing office decides whether and when to grant the permit.",
+    "With the city",
+    "The signed application is with the permit office. Nothing needed from you.",
+    "We’ll check the status and let you know when it changes.",
+  ],
+  [
+    "Keep the result.",
+    "When the office issues a permit, you can find it alongside the job.",
+    "Permit issued",
+    "Your mechanical permit is on file with the plans and application.",
+    "Check the permit for conditions and inspection instructions.",
+  ],
+];
+export default function Walkthrough() {
+  const [i, set] = useState(0);
+  const [, , status, body, next] = steps[i];
+  return (
+    <section id="how">
+      <div>
+        <h2>
+          From address
+          <br />
+          to answer.
+        </h2>
+        {steps.map(([name, details], j) => (
+          <div className="howRow" key={j}>
+            <button onClick={() => set(j)} aria-expanded={j === i}>
+              <small>{number(j)}</small>
+              {name}
+              {i === j && <ArrowRight />}
+            </button>
+            {i === j && <p>{details}</p>}
+          </div>
+        ))}
+      </div>
+      <div className="example">
+        <div>
+          <small>Example job · 0{i + 1} / 05</small>
+          <Logo variant="symbol" />
+        </div>
+        <h3>18 Willow Lane</h3>Heat pump replacement
+        <section aria-live="polite" key={i}>
+          <h4>{status}</h4>
+          <p>{body}</p>
+          <p>{next}</p>
+        </section>
+        <button onClick={() => set((i + 1) % 5)}>
+          {i === 4 ? "Start again" : "Next step"}
+          <ArrowRight size={18} />
+        </button>
+      </div>
+    </section>
+  );
+}

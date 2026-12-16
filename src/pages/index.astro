@@ -1,0 +1,29 @@
+---
+import Site from '../components/Site'
+import Analytics from '@vercel/analytics/astro'
+import '../common.css'
+import '../website.css'
+const title='Margn | Permitting for Service Businesses'
+const description='Hand off permit paperwork to Margn. We check local requirements, prepare applications and follow up with the permit office.'
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title}</title>
+<meta name="description" content={description}/>
+<link rel="canonical" href={Astro.site}/>
+<meta property="og:url" content={Astro.site}/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:image" content="https://margn.work/share.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="/kit/favicon.svg"/>
+<link rel="apple-touch-icon" href="/kit/icon-180.png"/>
+<link rel="preload" href="/kit/manrope.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>
+<link rel="stylesheet" href="/kit/tokens.css"/>
+</head>
+<body><Site client:load/>{process.env.VERCEL_ENV==='production' && <Analytics/>}</body>
+</html>

@@ -1,0 +1,282 @@
+html {
+  scroll-behavior: smooth;
+  --g: 5vw;
+}
+.siteNav,
+nav,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+}
+.siteNav,
+footer {
+  height: 92px;
+  margin: 0 var(--g);
+  border-bottom: 1px solid #0002;
+  position: relative;
+  z-index: 2;
+}
+.siteNav .logo,
+footer .logo {
+  width: 130px;
+}
+nav,
+footer a:first-of-type {
+  margin-left: auto;
+}
+nav a:hover,
+footer a:hover,
+#permits a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.siteNav button {
+  display: none;
+}
+main > section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 8vw var(--g);
+  align-items: center;
+  gap: 7vw;
+}
+.lead {
+  padding: 3vw var(--g) 5vw;
+  gap: 1vw;
+}
+.lead h1 {
+  font-size: 8.1vw;
+  line-height: 0.96;
+  font-weight: 750;
+}
+.lead figure {
+  height: clamp(500px, 45vw, 90vh);
+  overflow: hidden;
+  position: relative;
+}
+.lead img,
+#company > img,
+#permits img {
+  width: 100%;
+  object-fit: cover;
+}
+.lead img {
+  height: 100%;
+  object-position: 45%;
+}
+.lead i {
+  position: absolute;
+  bottom: 0;
+  left: -2%;
+  width: 7%;
+  height: 38%;
+  background: var(--sun);
+  transform: skewX(-22deg);
+}
+.lead i + i {
+  left: 10%;
+}
+p {
+  margin: 1.3em 0;
+  font-size: clamp(17px, 1.45vw, 23px);
+  max-width: 40ch;
+}
+.lead .pill,
+.closing .pill {
+  height: 56px;
+  padding: 0 24px;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: 16px;
+}
+.lead .sun:hover {
+  background: var(--pine);
+  color: white;
+}
+#permits {
+  background: var(--pine);
+  color: white;
+}
+#permits a {
+  color: var(--sun);
+  margin-top: 12px;
+}
+#permits img,
+#company > img {
+  height: 40vw;
+}
+h2 {
+  font-size: 5vw;
+}
+#how {
+  align-items: start;
+  background: white;
+}
+#how h2 {
+  margin-bottom: 4vw;
+}
+.howRow {
+  border-top: 1px solid #0003;
+}
+.howRow button {
+  width: 100%;
+  justify-content: start;
+  font-size: clamp(18px, 1.7vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  padding: 18px 0;
+  text-align: left;
+  gap: 1em;
+}
+.howRow svg {
+  margin-left: auto;
+}
+.howRow p {
+  margin: 0 0 22px;
+}
+.example {
+  align-self: center;
+  background: var(--canvas);
+  border-radius: 16px;
+  padding: 4vw;
+}
+.example div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.example img {
+  width: 44px;
+}
+.example h3 {
+  margin: 3vw 0 0.4em;
+  font-size: clamp(32px, 3.4vw, 70px);
+}
+.example section {
+  padding: 25px 0;
+  border-top: 1px solid #0002;
+  margin-top: 25px;
+  animation: show 0.4s var(--ease);
+}
+@keyframes show {
+  from {
+    transform: translateY(6px);
+    opacity: 0.3;
+  }
+}
+.example h4 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: var(--pine);
+}
+.example p {
+  font-size: 17px;
+  margin: 12px 0;
+}
+.example button {
+  border-bottom: 1px solid;
+  padding-bottom: 5px;
+}
+#company .logo {
+  width: 70px;
+  margin-bottom: 32px;
+}
+.closing {
+  background: var(--sun);
+  display: flex;
+  justify-content: space-between;
+}
+.closing .pill:hover {
+  background: white;
+}
+@media (max-width: 850px) {
+  .siteNav {
+    height: 74px;
+    gap: 16px;
+  }
+  .siteNav button {
+    display: flex;
+  }
+  .siteNav .logo,
+  footer .logo {
+    width: 103px;
+  }
+  .siteNav .pill {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  nav {
+    display: none;
+  }
+  nav.expanded {
+    position: absolute;
+    display: grid;
+    background: var(--canvas);
+    padding: 25px;
+    top: 100%;
+    left: -5vw;
+    right: -5vw;
+    gap: 20px;
+  }
+  main > section,
+  .lead {
+    grid-template-columns: 1fr;
+    padding: 14vw var(--g);
+    gap: 35px;
+  }
+  .lead {
+    padding-top: 10vw;
+  }
+  .lead h1 {
+    font-size: 15vw;
+  }
+  h2 {
+    font-size: 10vw;
+  }
+  .lead figure,
+  #permits img,
+  #company > img {
+    height: 80vw;
+  }
+  #permits img {
+    order: 2;
+  }
+  .example {
+    padding: 8vw;
+  }
+  .example h3 {
+    margin-top: 9vw;
+  }
+  .closing {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  footer {
+    font-size: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  footer a:first-of-type {
+    margin: 0;
+  }
+  footer svg {
+    display: none;
+  }
+}
+dialog form {
+  display: grid;
+  gap: 14px;
+}
+dialog form label {
+  gap: 4px;
+}
+dialog input {
+  padding: 10px;
+}
+dialog [role="alert"] {
+  color: var(--error);
+}
