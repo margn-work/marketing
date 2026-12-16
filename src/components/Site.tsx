@@ -63,9 +63,7 @@ export default function Site() {
         <section className="lead">
           <div>
             <h1>
-              Permits off
-              <br />
-              your plate.
+              Permits off your plate.
             </h1>
             <p>
               Send us the job. Margn checks local requirements, prepares the
