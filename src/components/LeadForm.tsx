@@ -27,11 +27,33 @@ export default function LeadForm({ close }: { close: () => void }) {
     set("done");
     if (window.va) track("Lead submitted");
   }
+  const field = (
+    key: string,
+    label: string,
+    auto: string,
+    placeholder: string,
+  ) => (
+    <label key={key}>
+      {label}
+      <input
+        required
+        type={key === "email" ? "email" : "text"}
+        name={key}
+        autoComplete={auto}
+        placeholder={placeholder}
+        maxLength={150}
+        pattern=".*\S.*"
+      />
+    </label>
+  );
   return (
     <dialog
       id="contact"
       ref={dialog}
       onClose={close}
+      onClick={(e) => {
+        if (e.target === dialog.current) dialog.current?.close();
+      }}
       aria-labelledby="form-title"
     >
       <div className="dialogInner">
@@ -51,30 +73,25 @@ export default function LeadForm({ close }: { close: () => void }) {
           </p>
         ) : (
           <form onSubmit={submit}>
-            {[
-              ["name", "Your name", "name"],
-              ["email", "Work email", "email"],
-              ["company", "Company", "organization"],
-              ["trade", "Trade", "off"],
-              ["area", "Service area (city and state)", "off"],
-            ].map(([key, label, auto]) => (
-              <label key={key}>
-                {label}
-                <input
-                  required
-                  type={key === "email" ? "email" : "text"}
-                  name={key}
-                  autoComplete={auto}
-                  maxLength={150}
-                  pattern=".*\S.*"
-                />
-              </label>
-            ))}
+            <div className="formRow">
+              {field("name", "Your name", "name", "Alex Rivera")}
+              {field("email", "Work email", "email", "alex@riverahvac.com")}
+            </div>
+            {field(
+              "company",
+              "Company",
+              "organization",
+              "Rivera Heating & Cooling",
+            )}
+            <div className="formRow">
+              {field("trade", "Trade", "off", "HVAC, Electrical, Plumbing…")}
+              {field("area", "Service area", "off", "Austin, TX")}
+            </div>
             <input hidden tabIndex={-1} autoComplete="off" name="fax" />
-            <small>
+            <p className="formNote">
               We’ll use these details to contact you about permitting. This
               won’t file a permit.
-            </small>
+            </p>
             {state === "error" && (
               <span role="alert">
                 We couldn’t send your request. Your entries are still here.

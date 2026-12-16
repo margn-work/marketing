@@ -1,15 +1,37 @@
-import { useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, Menu, X } from "lucide-react";
 import { Logo, photo } from "./brand";
 import LeadForm from "./LeadForm";
 
 import Walkthrough from "./Walkthrough";
+
 export default function Site() {
   const [open, toggle] = useState(false);
   const [contact, show] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") toggle(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) toggle(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+  const openContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    toggle(false);
+    show(true);
+  };
   return (
     <>
-      <header className="siteNav">
+      <header className="siteNav" ref={headerRef}>
         <a href="#top" aria-label="Margn home">
           <Logo />
         </a>
@@ -17,19 +39,8 @@ export default function Site() {
           <a href="#permits">Permitting</a>
           <a href="#how">How it works</a>
           <a href="#company">Company</a>
-          <a href="#how">
-            View demo <ArrowUpRight size={17} />
-          </a>
         </nav>
-        <a
-          className="pill dark"
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            toggle(false);
-            show(true);
-          }}
-        >
+        <a className="pill dark" href="#contact" onClick={openContact}>
           Get started
         </a>
         <button
@@ -52,15 +63,7 @@ export default function Site() {
               Send us the job. Margn checks local requirements, prepares the
               application and follows up with the permit office.
             </p>
-            <a
-              className="pill sun"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                toggle(false);
-                show(true);
-              }}
-            >
+            <a className="pill sun" href="#contact" onClick={openContact}>
               Get started <ArrowRight size={19} />
             </a>
           </div>
@@ -105,7 +108,6 @@ export default function Site() {
               The idea is simple. Tell Margn what needs doing, then get on with
               your day.
             </p>
-            <p>Permits are just the beginning.</p>
           </div>
           <img
             loading="lazy"
@@ -119,24 +121,48 @@ export default function Site() {
             <br />
             of your day.
           </h2>
-          <a
-            className="pill dark"
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              toggle(false);
-              show(true);
-            }}
-          >
+          <a className="pill dark" href="#contact" onClick={openContact}>
             Get started <ArrowRight size={19} />
           </a>
         </section>
       </main>
-      <footer>
-        <Logo />
-        <a href="#top">
-          Back to top <ArrowUpRight size={17} />
-        </a>
+      <footer className="siteFooter">
+        <div className="footerGrid">
+          <div className="footerBrand">
+            <a href="#top" aria-label="Margn home">
+              <Logo style="night" />
+            </a>
+            <p>Permit paperwork and follow-up for service businesses.</p>
+          </div>
+          <div className="footerCol">
+            <small>Site</small>
+            <ul>
+              <li>
+                <a href="#permits">Permitting</a>
+              </li>
+              <li>
+                <a href="#how">How it works</a>
+              </li>
+              <li>
+                <a href="#company">Company</a>
+              </li>
+            </ul>
+          </div>
+          <div className="footerCol">
+            <small>Start</small>
+            <p className="footerNote">
+              Start with one address. We’ll check what’s required and take it
+              from there.
+            </p>
+            <a className="footerCta" href="#contact" onClick={openContact}>
+              Request a follow-up <ArrowRight size={16} />
+            </a>
+          </div>
+        </div>
+        <div className="footerMeta">
+          <small>© {new Date().getFullYear()} Margn</small>
+          <small>margn.work</small>
+        </div>
       </footer>
       {contact && <LeadForm close={() => show(false)} />}
     </>

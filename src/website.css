@@ -3,30 +3,25 @@ html {
   --g: 5vw;
 }
 .siteNav,
-nav,
-footer {
+nav {
   display: flex;
   align-items: center;
   gap: 3vw;
 }
-.siteNav,
-footer {
+.siteNav {
   height: 92px;
   margin: 0 var(--g);
   border-bottom: 1px solid #0002;
   position: relative;
   z-index: 2;
 }
-.siteNav .logo,
-footer .logo {
+.siteNav .logo {
   width: 130px;
 }
-nav,
-footer a:first-of-type {
+nav {
   margin-left: auto;
 }
 nav a:hover,
-footer a:hover,
 #permits a:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -46,7 +41,7 @@ main > section {
   gap: 1vw;
 }
 .lead h1 {
-  font-size: 8.1vw;
+  font-size: clamp(48px, 8.1vw, 132px);
   line-height: 0.96;
   font-weight: 750;
 }
@@ -90,13 +85,25 @@ p {
   margin-top: 14px;
   font-size: 16px;
 }
-.lead .sun:hover {
-  background: var(--pine);
-  color: white;
+.lead .pill svg,
+.closing .pill svg {
+  transition: transform 200ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .lead .pill:hover svg,
+  .closing .pill:hover svg,
+  .footerCta:hover svg,
+  .example .nextStep:hover svg {
+    transform: translateX(4px);
+  }
 }
 #permits {
   background: var(--pine);
   color: white;
+}
+#permits :focus-visible,
+.siteFooter :focus-visible {
+  outline-color: var(--sun);
 }
 #permits a {
   color: var(--sun);
@@ -104,25 +111,28 @@ p {
 }
 #permits img,
 #company > img {
-  height: 40vw;
+  height: clamp(340px, 40vw, 620px);
 }
 h2 {
-  font-size: 5vw;
+  font-size: clamp(34px, 5vw, 76px);
 }
 #how {
   align-items: start;
   background: white;
 }
 #how h2 {
-  margin-bottom: 4vw;
+  margin-bottom: clamp(28px, 4vw, 56px);
 }
 .howRow {
   border-top: 1px solid #0003;
 }
+.howRow:last-child {
+  border-bottom: 1px solid #0003;
+}
 .howRow button {
   width: 100%;
   justify-content: start;
-  font-size: clamp(18px, 1.7vw, 30px);
+  font-size: clamp(18px, 1.7vw, 28px);
   font-weight: 700;
   letter-spacing: -0.04em;
   padding: 18px 0;
@@ -136,10 +146,10 @@ h2 {
   margin: 0 0 22px;
 }
 .example {
-  align-self: center;
+  align-self: start;
   background: var(--canvas);
   border-radius: 16px;
-  padding: 4vw;
+  padding: clamp(28px, 4vw, 56px);
 }
 .example div {
   display: flex;
@@ -150,13 +160,18 @@ h2 {
   width: 44px;
 }
 .example h3 {
-  margin: 3vw 0 0.4em;
-  font-size: clamp(32px, 3.4vw, 70px);
+  margin: clamp(24px, 3vw, 44px) 0 0.35em;
+  font-size: clamp(32px, 3.4vw, 64px);
+}
+.jobScope {
+  display: block;
+  color: var(--stone);
 }
 .example section {
   padding: 25px 0;
   border-top: 1px solid #0002;
   margin-top: 25px;
+  min-height: 216px;
   animation: show 0.4s var(--ease);
 }
 @keyframes show {
@@ -165,11 +180,22 @@ h2 {
     opacity: 0.3;
   }
 }
-.example h4 {
+.example h4.status {
   margin: 0;
-  font-size: 22px;
-  letter-spacing: -0.04em;
-  color: var(--pine);
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.example h4.working {
+  color: var(--working);
+}
+.example h4.attention {
+  color: var(--attention);
+}
+.example h4.complete {
+  color: var(--complete);
 }
 .example p {
   font-size: 17px;
@@ -178,6 +204,9 @@ h2 {
 .example button {
   border-bottom: 1px solid;
   padding-bottom: 5px;
+}
+.example .nextStep svg {
+  transition: transform 200ms var(--ease);
 }
 #company .logo {
   width: 70px;
@@ -188,8 +217,69 @@ h2 {
   display: flex;
   justify-content: space-between;
 }
-.closing .pill:hover {
-  background: white;
+.siteFooter {
+  background: var(--carbon);
+  color: var(--canvas);
+  padding: clamp(56px, 6vw, 88px) var(--g) clamp(28px, 3vw, 40px);
+}
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(150px, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.footerBrand .logo {
+  width: 130px;
+}
+.footerBrand p {
+  margin: 20px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #b5b7b0;
+  max-width: 30ch;
+}
+.footerCol small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #969990;
+  margin-bottom: 16px;
+}
+.footerCol ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.footerCol a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.footerNote {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #b5b7b0;
+  max-width: 28ch;
+}
+.footerCta {
+  color: var(--sun);
+  font-weight: 700;
+}
+.footerCta svg {
+  transition: transform 200ms var(--ease);
+}
+.footerMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: clamp(44px, 5vw, 72px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(246, 245, 239, 0.14);
+  color: #969990;
 }
 @media (max-width: 850px) {
   .siteNav {
@@ -200,7 +290,7 @@ h2 {
     display: flex;
   }
   .siteNav .logo,
-  footer .logo {
+  .footerBrand .logo {
     width: 103px;
   }
   .siteNav .pill {
@@ -215,11 +305,14 @@ h2 {
     position: absolute;
     display: grid;
     background: var(--canvas);
-    padding: 25px;
+    padding: 24px var(--g) 28px;
     top: 100%;
     left: -5vw;
     right: -5vw;
     gap: 20px;
+    justify-items: start;
+    border-bottom: 1px solid rgba(25, 28, 24, 0.14);
+    box-shadow: 0 18px 36px rgba(25, 28, 24, 0.12);
   }
   main > section,
   .lead {
@@ -255,28 +348,44 @@ h2 {
     flex-direction: column;
     gap: 10px;
   }
-  footer {
-    font-size: 12px;
-    flex-wrap: wrap;
-    justify-content: space-between;
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
-  footer a:first-of-type {
-    margin: 0;
-  }
-  footer svg {
-    display: none;
+  .footerMeta {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 dialog form {
   display: grid;
   gap: 14px;
 }
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
 dialog form label {
-  gap: 4px;
+  gap: 6px;
+  font-size: 14px;
 }
 dialog input {
-  padding: 10px;
+  padding: 11px 12px;
+}
+.formNote {
+  margin: 4px 0 2px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--stone);
+  max-width: none;
 }
 dialog [role="alert"] {
   color: var(--error);
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
 }

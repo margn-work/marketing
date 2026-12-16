@@ -45,7 +45,7 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 3px solid #407ada;
+  outline: 3px solid var(--working);
   outline-offset: 3px;
 }
 button:disabled {
@@ -91,6 +91,15 @@ small {
   padding: 0 21px;
   font-weight: 700;
   border: 1px solid #8887;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 160ms var(--ease);
+}
+.pill:active,
+.round:active {
+  transform: scale(0.97);
 }
 .round {
   width: 46px;
@@ -105,16 +114,22 @@ small {
   color: white;
   border-color: var(--carbon);
 }
-.dark:hover,
 .sun {
   background: var(--sun);
   color: var(--carbon);
   border-color: transparent;
 }
-.sun:hover {
-  background: white;
-  color: var(--carbon);
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .dark:hover {
+    background: #2a2e28;
+    color: white;
+    border-color: #2a2e28;
+  }
+  .sun:hover {
+    background: #f4bd24;
+    color: var(--carbon);
+    border-color: transparent;
+  }
 }
 .tabs {
   display: flex;
@@ -131,13 +146,24 @@ small {
   border-color: currentColor;
 }
 dialog {
-  width: min(94vw, 650px);
+  width: min(94vw, 620px);
   max-height: 90dvh;
   border: none;
   color: var(--carbon);
   padding: 0;
   background: var(--canvas);
   border-radius: 18px;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 dialog::backdrop {
   background: #11140fc4;
@@ -170,9 +196,13 @@ select {
   min-width: 0;
   background: white;
   color: var(--carbon);
-  border: 1px solid #cccfc6;
+  border: 1px solid #82847a;
   border-radius: 8px;
   padding: 13px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #82857b;
 }
 textarea {
   resize: vertical;
@@ -195,11 +225,6 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-input,
-textarea,
-select {
-  border-color: #82847a;
 }
 @media (max-width: 720px) {
   input,

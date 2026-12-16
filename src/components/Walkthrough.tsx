@@ -1,13 +1,23 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, Clock } from "lucide-react";
 import { Logo, number } from "./brand";
-const steps = [
+
+type Tone = "working" | "attention" | "complete";
+
+const statusIcon: Record<Tone, typeof Clock> = {
+  working: Clock,
+  attention: CircleAlert,
+  complete: Check,
+};
+
+const steps: [string, string, string, string, string, Tone][] = [
   [
     "Tell us about the job.",
     "Send the address, a short description and any plans you already have.",
     "Request received",
     "Replace the downstairs heat pump. The new unit goes on the existing pad.",
     "We’ll check which office handles this address.",
+    "working",
   ],
   [
     "We check the requirements.",
@@ -15,6 +25,7 @@ const steps = [
     "Equipment details needed",
     "Which heat pump are you installing? The office needs the model number.",
     "Once we have that number, we can finish the application.",
+    "attention",
   ],
   [
     "We prepare the paperwork.",
@@ -22,6 +33,7 @@ const steps = [
     "Ready for your review",
     "The model number is in. Review the packet and sign the contractor section.",
     "We’ll coordinate filing once you authorize it.",
+    "attention",
   ],
   [
     "We follow up.",
@@ -29,6 +41,7 @@ const steps = [
     "With the city",
     "The signed application is with the permit office. Nothing needed from you.",
     "We’ll check the status and let you know when it changes.",
+    "working",
   ],
   [
     "Keep the result.",
@@ -36,11 +49,13 @@ const steps = [
     "Permit issued",
     "Your mechanical permit is on file with the plans and application.",
     "Check the permit for conditions and inspection instructions.",
+    "complete",
   ],
 ];
 export default function Walkthrough() {
   const [i, set] = useState(0);
-  const [, , status, body, next] = steps[i];
+  const [, , status, body, next, tone] = steps[i];
+  const StatusIcon = statusIcon[tone];
   return (
     <section id="how">
       <div>
@@ -65,13 +80,17 @@ export default function Walkthrough() {
           <small>Example job · 0{i + 1} / 05</small>
           <Logo variant="symbol" />
         </div>
-        <h3>18 Willow Lane</h3>Heat pump replacement
+        <h3>18 Willow Lane</h3>
+        <span className="jobScope">Heat pump replacement</span>
         <section aria-live="polite" key={i}>
-          <h4>{status}</h4>
+          <h4 className={"status " + tone}>
+            <StatusIcon size={17} aria-hidden="true" />
+            {status}
+          </h4>
           <p>{body}</p>
           <p>{next}</p>
         </section>
-        <button onClick={() => set((i + 1) % 5)}>
+        <button className="nextStep" onClick={() => set((i + 1) % 5)}>
           {i === 4 ? "Start again" : "Next step"}
           <ArrowRight size={18} />
         </button>
