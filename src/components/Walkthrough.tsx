@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, CircleAlert, Clock } from "lucide-react";
 import { Logo, number } from "./brand";
 
@@ -56,14 +56,23 @@ export default function Walkthrough() {
   const [i, set] = useState(0);
   const [, , status, body, next, tone] = steps[i];
   const StatusIcon = statusIcon[tone];
+  const ref = useRef<HTMLElement>(null);
+  const [visible, see] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => see(e.isIntersecting), {
+      threshold: 0.35,
+    });
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
   return (
-    <section id="how">
+    <section id="how" ref={ref} className={visible ? "playing" : ""}>
+      <h2>
+        From address
+        <br />
+        to answer.
+      </h2>
       <div>
-        <h2>
-          From address
-          <br />
-          to answer.
-        </h2>
         {steps.map(([name, details], j) => (
           <div className="howRow" key={j}>
             <button onClick={() => set(j)} aria-expanded={j === i}>
@@ -72,6 +81,13 @@ export default function Walkthrough() {
               {i === j && <ArrowRight />}
             </button>
             {i === j && <p>{details}</p>}
+            {i === j && (
+              <span
+                className="progress"
+                key={i}
+                onAnimationEnd={() => set((i + 1) % 5)}
+              />
+            )}
           </div>
         ))}
       </div>
@@ -90,10 +106,6 @@ export default function Walkthrough() {
           <p>{body}</p>
           <p>{next}</p>
         </section>
-        <button className="nextStep" onClick={() => set((i + 1) % 5)}>
-          {i === 4 ? "Start again" : "Next step"}
-          <ArrowRight size={18} />
-        </button>
       </div>
     </section>
   );

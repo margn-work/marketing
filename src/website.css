@@ -37,40 +37,139 @@ main > section {
   gap: 7vw;
 }
 .lead {
-  padding: 3vw var(--g) 5vw;
-  gap: 1vw;
+  display: block;
+  padding: 4vw var(--g) clamp(56px, 7vw, 112px);
 }
 .lead h1 {
   font-size: clamp(48px, 8.1vw, 132px);
   line-height: 0.96;
   font-weight: 750;
 }
-.lead figure {
-  height: clamp(500px, 45vw, 90vh);
-  overflow: hidden;
-  position: relative;
+.lead > div {
+  margin-bottom: clamp(48px, 6vw, 96px);
 }
-.lead img,
+.stage {
+  --h: 37.5cqw;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  margin: 0 calc(12px - var(--g));
+  border-radius: 8px;
+  padding: 6vw 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.4cqw;
+  background: var(--carbon);
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Both screens share one height; widths fall out of their aspect ratios. */
+.desk,
+.phone {
+  position: relative;
+  display: block;
+  flex: none;
+  height: var(--h);
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 0 0 0 rgb(255 255 255 / 0),
+    0 30px 80px rgb(0 0 0 / 0.35);
+  transition:
+    translate 300ms var(--ease),
+    box-shadow 300ms var(--ease);
+}
+.desk {
+  --x: 50%;
+  --y: 50%;
+  aspect-ratio: 2576 / 1319;
+  border-radius: clamp(10px, 1.2vw, 18px);
+}
+.phone {
+  aspect-ratio: 598 / 1402;
+  border-radius: clamp(18px, 2.4vw, 40px);
+  display: flex;
+  flex-direction: column;
+}
+.lens,
+.explore {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms var(--ease);
+}
+.lens {
+  inset: 0;
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: radial-gradient(
+    ellipse 18% 24% at var(--x) var(--y),
+    #000 35%,
+    transparent
+  );
+  mask-image: radial-gradient(
+    ellipse 18% 24% at var(--x) var(--y),
+    #000 35%,
+    transparent
+  );
+}
+.explore {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: var(--carbon);
+  color: white;
+  border-radius: 12px;
+  padding: 0 24px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.25);
+}
+.desk:focus-visible .lens,
+.desk:focus-visible .explore {
+  opacity: 1;
+}
+.desk:focus-visible {
+  outline-color: var(--sun);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 851px) {
+  .desk:hover .lens,
+  .desk:hover .explore {
+    opacity: 1;
+  }
+  .desk:hover {
+    translate: 0 -7px;
+    box-shadow:
+      0 0 0 clamp(3px, 0.42vw, 7px) rgb(0 0 0 / 0.05),
+      0 40px 90px rgb(0 0 0 / 0.4);
+  }
+}
+.statusBar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9%;
+  font-size: clamp(9px, 0.85vw, 14px);
+}
+.statusBar b {
+  margin-right: auto;
+}
 #company > img,
 #permits img {
   width: 100%;
   object-fit: cover;
-}
-.lead img {
-  height: 100%;
-  object-position: 45%;
-}
-.lead i {
-  position: absolute;
-  bottom: 0;
-  left: -2%;
-  width: 7%;
-  height: 38%;
-  background: var(--sun);
-  transform: skewX(-22deg);
-}
-.lead i + i {
-  left: 10%;
 }
 p {
   margin: 1.3em 0;
@@ -92,8 +191,7 @@ p {
 @media (hover: hover) and (pointer: fine) {
   .lead .pill:hover svg,
   .closing .pill:hover svg,
-  .footerCta:hover svg,
-  .example .nextStep:hover svg {
+  .footerCta:hover svg {
     transform: translateX(4px);
   }
 }
@@ -117,14 +215,48 @@ h2 {
   font-size: clamp(34px, 5vw, 76px);
 }
 #how {
-  align-items: start;
+  align-items: stretch;
+  row-gap: 0;
   background: white;
 }
 #how h2 {
+  grid-column: 1 / -1;
   margin-bottom: clamp(28px, 4vw, 56px);
 }
 .howRow {
   border-top: 1px solid #0003;
+}
+.howRow {
+  position: relative;
+  display: flow-root;
+}
+/* Autoplay timer: grows along the open row's bottom edge, then advances. */
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  background: var(--sun);
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: progress 7s linear forwards paused;
+}
+#how.playing .progress {
+  animation-play-state: running;
+}
+#how.playing:has(> div:hover) .progress {
+  animation-play-state: paused;
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    display: none;
+  }
 }
 .howRow:last-child {
   border-bottom: 1px solid #0003;
@@ -146,10 +278,18 @@ h2 {
   margin: 0 0 22px;
 }
 .example {
-  align-self: start;
   background: var(--canvas);
   border-radius: 16px;
-  padding: clamp(28px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 44px);
+  display: flex;
+  flex-direction: column;
+}
+/* Desktop: the steps list sets the row height; the card fills it exactly. */
+@media (min-width: 851px) {
+  .example {
+    height: 0;
+    min-height: 100%;
+  }
 }
 .example div {
   display: flex;
@@ -160,18 +300,18 @@ h2 {
   width: 44px;
 }
 .example h3 {
-  margin: clamp(24px, 3vw, 44px) 0 0.35em;
-  font-size: clamp(32px, 3.4vw, 64px);
+  margin: clamp(12px, 1.6vw, 32px) 0 0.3em;
+  font-size: clamp(30px, 3vw, 56px);
 }
 .jobScope {
   display: block;
   color: var(--stone);
 }
 .example section {
-  padding: 25px 0;
+  flex: 1;
+  padding: 16px 0;
   border-top: 1px solid #0002;
-  margin-top: 25px;
-  min-height: 216px;
+  margin-top: 16px;
   animation: show 0.4s var(--ease);
 }
 @keyframes show {
@@ -199,14 +339,7 @@ h2 {
 }
 .example p {
   font-size: 17px;
-  margin: 12px 0;
-}
-.example button {
-  border-bottom: 1px solid;
-  padding-bottom: 5px;
-}
-.example .nextStep svg {
-  transition: transform 200ms var(--ease);
+  margin: 10px 0;
 }
 #company .logo {
   width: 70px;
@@ -314,14 +447,35 @@ h2 {
     border-bottom: 1px solid rgba(25, 28, 24, 0.14);
     box-shadow: 0 18px 36px rgba(25, 28, 24, 0.12);
   }
-  main > section,
-  .lead {
+  main > section {
     grid-template-columns: 1fr;
     padding: 14vw var(--g);
     gap: 35px;
   }
   .lead {
-    padding-top: 10vw;
+    padding: 10vw var(--g) 0;
+  }
+  .lead > div {
+    margin-bottom: 12vw;
+  }
+  .lead {
+    padding-bottom: 12vw;
+  }
+  .stage {
+    margin: 0 calc(-1 * var(--g));
+    border-radius: 0;
+    padding: 10vw 0;
+  }
+  .desk {
+    display: none;
+  }
+  .phone {
+    height: auto;
+    width: min(78cqw, 380px);
+    border-radius: 40px;
+  }
+  .statusBar {
+    font-size: 14px;
   }
   .lead h1 {
     font-size: 15vw;
@@ -329,7 +483,6 @@ h2 {
   h2 {
     font-size: 10vw;
   }
-  .lead figure,
   #permits img,
   #company > img {
     height: 80vw;
@@ -388,4 +541,9 @@ dialog [role="alert"] {
   .formRow {
     grid-template-columns: 1fr;
   }
+}
+.desk img,
+.phone img {
+  width: 100%;
+  height: auto;
 }

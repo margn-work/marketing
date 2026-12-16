@@ -51,8 +51,6 @@ try {
       fullPage: true,
       path: dir + "/new" + width + ".png",
     });
-    await p.getByText("Next step").click();
-    await p.getByText("Equipment details needed").waitFor();
     await p.locator(".lead .pill").click();
     for (const [name, value] of Object.entries({
       name: "Test",

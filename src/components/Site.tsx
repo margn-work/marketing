@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Menu, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  BatteryFull,
+  Menu,
+  Signal,
+  Wifi,
+  X,
+} from "lucide-react";
 import { Logo, photo } from "./brand";
 import LeadForm from "./LeadForm";
 
@@ -67,14 +75,50 @@ export default function Site() {
               Get started <ArrowRight size={19} />
             </a>
           </div>
-          <figure>
-            <img
-              fetchPriority="high"
-              src={photo("study1")}
-              alt="Contractor writing a job note at the truck"
-            />
-            <i />
-            <i />
+          <figure className="stage">
+            <img className="backdrop" src="/product/backdrop.webp" alt="" />
+            <a
+              className="desk"
+              href="#how"
+              aria-label="Explore the product"
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty(
+                  "--x",
+                  e.clientX - r.left + "px",
+                );
+                e.currentTarget.style.setProperty(
+                  "--y",
+                  e.clientY - r.top + "px",
+                );
+              }}
+            >
+              <img
+                fetchPriority="high"
+                src="/product/desktop.webp"
+                width={2576}
+                height={1319}
+                alt="Margn on desktop: describing the scope of work for a new permit"
+              />
+              <span className="lens" />
+              <span className="explore">
+                See how it works <ArrowRight size={18} />
+              </span>
+            </a>
+            <div className="phone">
+              <div className="statusBar" aria-hidden>
+                <b>9:41</b>
+                <Signal size={14} />
+                <Wifi size={14} />
+                <BatteryFull size={18} />
+              </div>
+              <img
+                src="/product/mobile.webp"
+                width={598}
+                height={1302}
+                alt="Margn on a phone: describing the scope of work for a new permit"
+              />
+            </div>
           </figure>
         </section>
         <section id="permits">
